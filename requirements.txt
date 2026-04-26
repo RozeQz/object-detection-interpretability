@@ -2,7 +2,9 @@ grad-cam
 numpy
 matplotlib
 pandas
+plotly
 streamlit
+streamlit-image-coordinates
 torch
 ultralytics
 loguru
