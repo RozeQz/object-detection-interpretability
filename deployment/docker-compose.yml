@@ -1,0 +1,33 @@
+# =============================================================================
+# Docker Compose: локальный запуск программной системы.
+#
+# Запуск:
+#   docker compose up -d
+#
+# Остановка:
+#   docker compose down
+#
+# Просмотр логов:
+#   docker compose logs -f xai
+# =============================================================================
+
+services:
+  xai:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: xai-detection-system
+    ports:
+      - "8501:8501"
+    volumes:
+      # Том для кэша моделей Ultralytics: при первом запуске модели
+      # скачиваются и сохраняются здесь, чтобы повторные запуски не
+      # требовали интернета.
+      - ultralytics-cache:/home/app/.config/Ultralytics
+    environment:
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - STREAMLIT_SERVER_PORT=8501
+    restart: unless-stopped
+
+volumes:
+  ultralytics-cache:

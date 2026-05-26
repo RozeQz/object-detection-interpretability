@@ -1,0 +1,37 @@
+# Игнорируем артефакты разработки и системные файлы для уменьшения
+# размера контекста сборки и предотвращения утечек.
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Виртуальные окружения
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Тесты и временные файлы
+tests/fixtures/*.jpg
+tests/fixtures/*.png
+*.log
+
+# Git
+.git/
+.gitignore
+
+# Веса моделей (могут быть большими; пользователь подкладывает их сам)
+*.pt
+*.pth
+
+# Сама директория deployment - чтобы не дублировать в образе
+deployment/

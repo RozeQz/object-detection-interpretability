@@ -1,3 +1,16 @@
 /__pycache__/
+/.pytest_cache/
+core/__pycache__/
+detectors/__pycache__/
+explainers/__pycache__/
+tests/__pycache__/
+visualization/__pycache__/
+
+
 /data/
 /venv/
+
+*.png
+*.svg
+*.zip
+*.pt
